@@ -374,7 +374,9 @@
 #define GLIB_LOCALSTATEDIR "/data/local/tmp/var"
 
 /* Converted from: glib_conf.set_quoted('GLIB_RUNSTATEDIR', ...) */
-#define GLIB_RUNSTATEDIR "/run"
+/* On Android the bus is in /data/vendor/dbus. init starts services with AT_SECURE when SELinux is
+   enforcing, and GLib then ignores DBUS_SYSTEM_BUS_ADDRESS. */
+#define GLIB_RUNSTATEDIR "/data/vendor"
 
 /* Converted from: optional dependency checks (disabled by default per guidelines) */
 /* #undef HAVE_LIBMOUNT */
